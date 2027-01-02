@@ -1,0 +1,45 @@
+name: RSC Devir pilot request
+description: Propose a small, redacted handoff test for your team.
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Use a fictional example. Do not include personal or customer information, contact details, internal documents, source code, credentials or private URLs. We can follow up in this thread.
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: What would you like to test?
+      options:
+        - Release approval and CI evidence
+        - Engineering or QA handoff
+        - Continuing a task in a new AI session
+        - Another decision workflow
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: A fictional example of a handoff that could go wrong
+      placeholder: A test report was replaced after the release was approved.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Which outcome matters most?
+      options:
+        - Fewer incorrect handoffs
+        - Fewer missed valid decisions
+        - Less time to verify the next step
+        - Better traceability
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public submission
+      options:
+        - label: My example is safe to publish and includes no confidential or personal information.
+          required: true
+

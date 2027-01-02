@@ -1,14 +1,40 @@
-# RSC Memory: when a release approval goes stale
+# RSC Memory | Which decisions can you still act on?
 
-[Try the interactive demo](https://rsc-medlong-read-rsc-memory.static.hf.space/) · [Inspect model runs](https://rsc-medlong-read-rsc-memory.static.hf.space/#compare) · [Hugging Face Space](https://huggingface.co/spaces/rsc-medlong-read/rsc-memory)
+[Try the GitHub Actions replay](https://rsc-medlong-read-rsc-memory.static.hf.space/#ci) · [Inspect model runs](https://rsc-medlong-read-rsc-memory.static.hf.space/#compare) · [Hugging Face Space](https://huggingface.co/spaces/rsc-medlong-read/rsc-memory) · [Request a pilot](https://github.com/sabahattinturkoglu2030-blip/rsc-memory-demo/issues/new?template=pilot.yml)
 
-The checkout tests passed. The release was approved. Then QA discovered the tests had used a mock payment service.
+**Two CI runs. 234 passing tests in each. Only one report matches the release under review.**
 
-What should the next person or AI assistant inherit?
+RSC Devir checks the evidence behind decisions before handing them to a teammate or AI assistant. In a Windows integration check, it rejected the earlier report, accepted the planned report and kept both decisions pending until separately approved. After one review, only one decision could be handed off.
+
+[![Recorded GitHub integration: one decision approved, one still pending](release-evidence.png)](https://rsc-medlong-read-rsc-memory.static.hf.space/#ci)
+
+**New in demo 1.1:** a replay of RSC Devir 1.21 RC1 using two public GitHub Actions reports and fictional approval records. The browser does not run CI or the engine. [Read the experiment, limits and checksums](EVIDENCE.md) · [Inspect the receipt](receipt.json).
+
+## How the handoff works
+
+```mermaid
+flowchart LR
+    A["Planned run and commit"] --> C{"ZIP and test scope match?"}
+    B["JUnit artifact"] --> C
+    C -->|No| D["Keep dependent decisions on hold"]
+    C -->|Yes| E["Review each decision"]
+    E -->|Approved| F["New handoff to person or MCP client"]
+    E -->|Pending| G["Exclude from handoff"]
+```
+
+## Pilot for software teams
+
+Do you hand releases between engineering, QA and AI assistants? We are looking for a small pilot with one workflow and a redacted example. We would measure incorrect handoffs, missed valid decisions and time to a verified next step against your existing process.
+
+[Describe your use case in a public GitHub issue](https://github.com/sabahattinturkoglu2030-blip/rsc-memory-demo/issues/new?template=pilot.yml). Do not include customer details, private links, contact information or credentials. No installation or data upload is required to express interest.
+
+## More scenarios
+
+The checkout tests passed. The release was approved. Then QA discovered the tests had used a mock payment service. What should the next person or AI assistant inherit?
 
 ![With checkout evidence withdrawn, shipping is on hold while the independent documentation decision can still be exported.](withdrawal.png)
 
-## Try it in a minute
+[Open the original playground](https://rsc-medlong-read-rsc-memory.static.hf.space/#playground)
 
 1. In Atlas, withdraw **Checkout tests**. Open **View handoff**: only the documentation decision qualifies for a new handoff.
 2. Reset, then withdraw **Security audit**. Both decisions require that evidence, so neither qualifies.
@@ -31,7 +57,7 @@ python verify.py
 
 This checks the published recording and its arithmetic, not the engine implementation. It does not run the models again or establish that the records were independently collected.
 
-## What happened
+## Recorded model experiment (separate from the CI replay)
 
 Each of Gemma 3 1B, Llama 3.2 1B and Qwen 2.5 3B saw 12 related snapshots in three context conditions. Each response chose the first decision, the second, both or neither. A response counts as correct only if the entire set matches the key.
 

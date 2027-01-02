@@ -1,0 +1,37 @@
+{
+  "schema": "rsc-public-junit-replay-v1",
+  "product": "RSC Devir 1.21 RC1",
+  "scope": "Recorded integration check. Public CI reports, fictional decisions. No tests re-executed and no live inference.",
+  "repo": "dorny/test-reporter",
+  "workflow": "ci.yml",
+  "artifact": "test-results",
+  "coverage_sha256": "aac9782d044bf61a33505e9a15075f2890d5cf0d2a7d5bc3f9f6c00717a9f83d",
+  "baseline": {
+    "run": "52128224421",
+    "commit": "932969052133354b54cdcf3312a28db8d490dcb1",
+    "artifact_id": "17982739067",
+    "tests": 234,
+    "bytes": 5105,
+    "zip_sha256": "6e1e4ca7fa9f0ef6aeafa81d3bde0216443d2c1201f35a80cc9a6525150b5a38",
+    "xml_sha256": "fad3771bac39c777c823f4a0a52f6ff043fe19397035b757d38b3b8adab49ffb"
+  },
+  "expected": {
+    "run": "52128264761",
+    "commit": "41e9d36e4ae3c9f77b2f050642c46188749d76a1",
+    "artifact_id": "17983023785",
+    "tests": 234,
+    "bytes": 5123,
+    "zip_sha256": "a9048a6e24d4fc67b1d390cfaedd9b12158322b78aa920e84daf42c8ef497fff",
+    "xml_sha256": "68f74afc78adac56e2cf18f374cee26993987124c7c566048a1ea6919de9a6fb"
+  },
+  "observed": {
+    "old_run_rejected": true,
+    "local_and_retrieved_archive_match": true,
+    "resumed_after_connection_error": true,
+    "old_note_invalidated": true,
+    "reapproved": "KR-010",
+    "pending": "KR-011",
+    "control_unchanged": true,
+    "compiled_mcp_receipt_matches": true
+  }
+}
